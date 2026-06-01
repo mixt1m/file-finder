@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileFinder — история поисков</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page history-page">
+    <header class="app-header">
+      <a class="logo" href="dashboard.html">FileFinder</a>
+      <nav class="app-nav">
+        <a href="dashboard.html">Кабинет</a>
+        <a href="profile.html" data-requires-auth>Профиль</a>
+        <a href="file-history.html">История файлов</a>
+        <button class="btn ghost" id="nav_auth_btn_history" data-auth-control>Выйти</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="panel">
+        <div class="history-grid">
+          <article class="workspace-card">
+            <div class="card-header">
+              <p class="eyebrow">История запросов</p>
+              <h2>История поисков</h2>
+            </div>
+            <p class="muted">Последние запросы и количество найденных совпадений.</p>
+            <div class="history-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Запрос</th>
+                    <th>Совпадений</th>
+                    <th>Дата</th>
+                  </tr>
+                </thead>
+                <tbody id="search_history_body">
+                  <tr><td colspan="3" class="muted">Загрузка...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+    <script>initSearchHistory();</script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileFinder — настройки профиля</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page dashboard">
+    <header class="app-header">
+      <a class="logo" href="dashboard.html">FileFinder</a>
+      <nav class="app-nav">
+        <a href="dashboard.html" data-requires-auth>Кабинет</a>
+        <a href="search-history.html" data-requires-auth>История поисков</a>
+        <a href="file-history.html" data-requires-auth>История файлов</a>
+        <button class="btn ghost" id="nav_auth_btn_profile" data-auth-control>Выйти</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="panel summary">
+        <div>
+          <p class="eyebrow">Профиль</p>
+          <h1 id="user_name">Загрузка...</h1>
+          <p id="user_plan" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <article class="workspace-card">
+          <div class="card-header">
+            <p class="eyebrow">Email</p>
+            <h2>Контактные данные</h2>
+          </div>
+          <p class="muted">Укажите email, чтобы отправлять файлы на почту и получать уведомления.</p>
+          <form class="form-grid compact" onsubmit="saveProfile(event)">
+            <label>
+              <span>Email</span>
+              <input
+                id="profile_email"
+                type="text"
+                inputmode="email"
+                autocomplete="email"
+                pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+                placeholder="name@example.com"
+                required
+              />
+            </label>
+            <p id="profile_google_status" class="muted">Загрузка...</p>
+            <div class="actions">
+              <button class="btn" id="profile_submit" type="submit">Сохранить</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="app.js"></script>
+    <script>initProfile();</script>
+  </body>
+</html>

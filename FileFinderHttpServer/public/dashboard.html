@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileFinder — кабинет</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page dashboard">
+    <header class="app-header">
+      <a class="logo" href="index.html">FileFinder</a>
+      <nav class="app-nav">
+        <a href="subscription.html">Подписка</a>
+        <a href="profile.html" data-requires-auth>Профиль</a>
+        <a href="search-history.html" data-requires-auth>История поисков</a>
+        <a href="file-history.html" data-requires-auth>История файлов</a>
+        <button class="btn ghost" id="nav_auth_btn_dashboard" data-auth-control>Выйти</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="panel summary">
+        <div>
+          <p class="eyebrow">Аккаунт</p>
+          <h1 id="user_name">Загрузка...</h1>
+          <p id="user_plan" class="muted"></p>
+        </div>
+        <div class="summary-stats">
+          <article>
+            <span id="files_total">0</span>
+            <small>Файлов в индексе</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="workspace-column">
+          <article class="workspace-card search-card" id="search_card">
+            <div class="card-header">
+              <p class="eyebrow">Поиск</p>
+              <h2>Найдите нужный файл</h2>
+            </div>
+            <div class="search-controls">
+              <input id="search_q" type="text" placeholder="Например: договор аренды" />
+              <button class="btn" onclick="searchFiles()">Искать</button>
+            </div>
+            <div id="search_out" class="search-results muted">Введите минимум 2 символа.</div>
+          </article>
+
+          <article class="workspace-card upload-card" id="upload_card">
+            <div class="card-header">
+              <p class="eyebrow">Загрузка</p>
+              <h2>Добавьте файл</h2>
+            </div>
+            <p class="muted">Поддерживаем PDF, DOCX, XLS(X), TXT, PNG, JPG (до 25 МБ).</p>
+            <div class="form-grid compact">
+              <label>
+                <span>Имя файла (необязательно)</span>
+                <input id="upload_name" type="text" placeholder="document.pdf" />
+              </label>
+              <label>
+                <span>Папка / метка</span>
+                <input id="upload_folder" type="text" placeholder="рабочее/2025" />
+              </label>
+            </div>
+            <div class="file-picker">
+              <input id="upload_file" type="file" hidden />
+              <button type="button" class="btn ghost" id="upload_file_button">Выбрать файл</button>
+              <span id="upload_file_name" class="muted">Файл не выбран</span>
+            </div>
+            <div class="actions">
+              <button class="btn" id="upload_submit_btn" onclick="uploadFile()">Загрузить</button>
+            </div>
+            <div id="upload_out" class="status-block"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel files">
+        <div class="files-header">
+          <div>
+            <p class="eyebrow">Файлы</p>
+            <h2>Хранилище</h2>
+            <p id="files_path" class="muted">Корень</p>
+          </div>
+          <div class="files-actions">
+            <button class="btn ghost" id="files_back_btn" onclick="navigateUp()">Назад</button>
+            <button class="btn ghost" id="refresh_btn" onclick="loadFiles(true)">Обновить</button>
+          </div>
+        </div>
+        <div id="files_grid" class="files-grid"></div>
+        <p id="files_hint" class="muted"></p>
+      </section>
+      <section class="panel links">
+        <div class="history-grid">
+          <article class="workspace-card">
+            <div class="card-header">
+              <p class="eyebrow">История</p>
+              <h2>История поисков</h2>
+            </div>
+            <p class="muted">Список последних поисковых запросов и количества совпадений.</p>
+            <div class="actions">
+              <a class="btn" href="search-history.html" data-requires-auth>Перейти</a>
+            </div>
+          </article>
+          <article class="workspace-card">
+            <div class="card-header">
+              <p class="eyebrow">История</p>
+              <h2>История файлов</h2>
+            </div>
+            <p class="muted">Загрузки, удаления и отправка файлов по email.</p>
+            <div class="actions">
+              <a class="btn" href="file-history.html" data-requires-auth>Перейти</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="confirm_modal" class="confirm-modal" role="dialog" aria-modal="true">
+      <div class="confirm-modal__card">
+        <p id="confirm_message">Вы уверены?</p>
+        <div class="confirm-modal__actions">
+          <button class="btn ghost" id="confirm_cancel_btn">Отмена</button>
+          <button class="btn" id="confirm_ok_btn">Удалить</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>initDashboard();</script>
+  </body>
+</html>

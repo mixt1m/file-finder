@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileFinder — поиск по файлам Google Drive</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page landing">
+    <header class="site-header">
+      <a class="logo" href="index.html">FileFinder</a>
+      <nav class="site-nav">
+        <a href="#how">Как это работает</a>
+        <a href="#features">Возможности</a>
+        <a href="subscription.html">Подписка</a>
+        <a href="profile.html" data-requires-auth="true">Профиль</a>
+        <a class="btn ghost" href="dashboard.html" data-requires-auth="true">Кабинет</a>
+        <button class="btn" id="nav_auth_btn" data-auth-control>Войти</button>
+      </nav>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Поиск по вашим документам</p>
+          <h1>Ищем текст в PDF, DOCX, таблицах и картинках на Google Drive</h1>
+          <p>
+            FileFinder синхронизируется с вашим Google Drive, извлекает текст (включая OCR для сканов), индексирует его и
+            позволяет найти нужный документ за секунды. Всё работает прямо в браузере после входа через Google.
+          </p>
+          <div class="hero__actions">
+            <button class="btn" data-action="login">Войти через Google</button>
+            <a class="btn ghost" href="subscription.html">Посмотреть тариф</a>
+          </div>
+        </div>
+        <div class="hero__card">
+          <h3>Как это устроено</h3>
+          <ol>
+            <li>Авторизуетесь через Google и даёте доступ к Drive</li>
+            <li>Загружаете файлы, мы извлекаем текст и индексируем его</li>
+            <li>Ищете по содержимому, скачиваете или отправляете по почте</li>
+          </ol>
+          <small>Ваши файлы хранятся в личном Google Drive, индекс — в скрытой папке appData.</small>
+        </div>
+      </section>
+
+      <section id="how" class="section">
+        <div class="section__header">
+          <h2>Как это работает</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>1</span>
+            <h3>Авторизация</h3>
+            <p>Нажимаете «Войти через Google». Мы создаём приватную рабочую область в вашем Drive.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Загрузка</h3>
+            <p>Поддерживаем PDF, DOCX, XLS/XLSX, TXT, изображения. Лимит размера — 25 МБ.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Поиск</h3>
+            <p>Lucene ищет по содержимому и названиям, показывает фрагменты текста и релевантность.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section__header">
+          <h2>Что умеет</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>Полнотекстовый поиск</h3>
+            <p>Ищем фразы и отдельные слова, учитываем морфологию, подсвечиваем фрагменты.</p>
+          </article>
+          <article>
+            <h3>OCR для сканов</h3>
+            <p>Если в PDF нет текста, подключаем OCR, чтобы всё равно добавить документ в индекс.</p>
+          </article>
+          <article>
+            <h3>Синхронизация</h3>
+            <p>Файлы и индекс живут в вашем Google Drive; переход между устройствами не ломает историю.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div>
+          <h2>Готовы попробовать?</h2>
+          <p>Войдите через Google и загрузите первый документ, чтобы увидеть поиск в действии.</p>
+        </div>
+        <button class="btn" data-action="login">Начать</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© FileFinder</span>
+      <a href="subscription.html">Подписка</a>
+      <a href="dashboard.html">Кабинет</a>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>initLanding();</script>
+  </body>
+</html>

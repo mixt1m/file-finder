@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileFinder — подписка</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page subscription">
+    <header class="site-header">
+      <a class="logo" href="index.html">FileFinder</a>
+      <nav class="site-nav">
+        <a href="index.html">Главная</a>
+        <a href="dashboard.html" data-requires-auth="true">Кабинет</a>
+        <button class="btn" id="nav_auth_btn" data-action="login">Войти</button>
+      </nav>
+    </header>
+
+    <main class="subscription-main">
+      <section class="subscription-card">
+        <h1>Подписка FileFinder</h1>
+        <p>Бесплатная версия подходит для быстрых тестов. План Plus снимает лимит на количество файлов.</p>
+        <div class="plan-grid">
+          <article class="plan">
+            <p class="eyebrow">Free</p>
+            <ul>
+              <li>До 20 файлов</li>
+              <li>Поиск по тексту и OCR</li>
+              <li>Скачивание через кабинет</li>
+            </ul>
+          </article>
+          <article class="plan plan--highlight">
+            <p class="eyebrow">Plus</p>
+            <ul>
+              <li>Неограниченное число файлов</li>
+              <li>Приоритетная индексация</li>
+              <li>Поддержка через email</li>
+            </ul>
+            <div class="plan__actions">
+              <button id="subscribeBtn" class="btn" onclick="upgradePlan()">Подключить Plus</button>
+              <button id="unsubscribeBtn" class="btn ghost" onclick="cancelPlan()">Отменить Plus</button>
+            </div>
+          </article>
+        </div>
+        <div id="subscription_status" class="status-block"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© FileFinder</span>
+      <a href="index.html">Описание сервиса</a>
+      <a href="dashboard.html">Кабинет</a>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>initSubscription();</script>
+  </body>
+</html>
+
